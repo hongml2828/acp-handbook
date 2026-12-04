@@ -63,8 +63,10 @@
     });
   });
   $$('.check').forEach(cprog);
+  if(store){['f2obs-note','f2ref-1','f2ref-2','f2ref-3'].forEach(function(k){sset('acp2:'+k,null);});}
   $$('[data-clear]').forEach(function(b){b.addEventListener('click',function(){
-    var p=b.getAttribute('data-clear');
+    var p=b.getAttribute('data-clear'), box=b.closest('.blk');
+    if(box)$$('textarea[data-nosave]',box).forEach(function(t){t.value='';});
     $$('[data-key^="'+p+'"]').forEach(function(el){if(el.type==='checkbox')el.checked=false;else el.value='';sset('acp2:'+el.getAttribute('data-key'),null);});
     $$('.check').forEach(cprog);
   });});

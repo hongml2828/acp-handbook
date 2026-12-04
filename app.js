@@ -37,15 +37,18 @@
       try{store.setItem(k,el.type==='checkbox'?(el.checked?'1':'0'):el.value);}catch(e){}
     });
   });
-  var clr=document.querySelector('[data-clear]');
-  if(clr){
+  // 舊版曾儲存的筆記一律清除（筆記改為不儲存）
+  if(store){['fobs-note','fref-1','fref-2','fref-3'].forEach(function(k){try{store.removeItem('acp:'+k);}catch(e){}});}
+  [].slice.call(document.querySelectorAll('[data-clear]')).forEach(function(clr){
     clr.addEventListener('click',function(e){
       e.preventDefault();
       var scope=clr.getAttribute('data-clear');
+      var box=clr.closest('.card');
+      if(box)[].slice.call(box.querySelectorAll('textarea[data-nosave]')).forEach(function(t){t.value='';});
       [].slice.call(document.querySelectorAll('[data-key^="'+scope+'"]')).forEach(function(el){
         if(el.type==='checkbox')el.checked=false;else el.value='';
         if(store){try{store.removeItem('acp:'+el.getAttribute('data-key'));}catch(err){}}
       });
     });
-  }
+  });
 })();

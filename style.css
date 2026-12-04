@@ -280,6 +280,14 @@ footer p{margin:.2em 0}
   .hub-cards .book.b3{grid-column:1 / -1}
   .tiles{grid-template-columns:repeat(4,1fr)}
 }
+
+/* 隱私與使用聲明 */
+footer details.legal{border:none;background:none;margin:8px 0 0;border-radius:0}
+footer details.legal summary{padding:6px 0;font-weight:700;font-size:13.5px;color:var(--ink-2)}
+footer details.legal[open] summary{background:none;border-bottom:none}
+footer details.legal summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s}
+footer details.legal[open] summary::before{transform:rotate(90deg)}
+footer details.legal ol{margin:2px 0 4px;padding-left:1.3em;font-size:13px;line-height:1.7}
 @media print{
   .topbar,.toc,.tabbar,.totop{display:none}
   body{padding:0;background:#fff}
